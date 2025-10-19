@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Heures - Entreprise</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1>GESTION DES HEURES SUPPLÉMENTAIRES</h1>
+            <div class="header-info">
+                <p>Responsable:</p>
+                <input type="text" id="responsable-name-input" placeholder="Nom du responsable">
+                <div class="datetime">
+                    <span id="current-date"></span> | <span id="current-time"></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <nav class="sidebar">
+            <a href="#employes">Gestion des employés</a>
+            <a href="#heures-supp">Heures supplémentaires</a>
+            <a href="#absences">Gestion des absences</a>
+            <a href="#gains">Gains des heures supplémentaires</a>
+            <a href="#rapport-gain">Rapport de gain</a>
+            <a href="#bilan-diagrammes">Bilan et Diagrammes</a>
+            <a href="#imprimer">Imprimer</a>
+        </nav>
+
+        <main class="content">
+
+            <section id="employes" class="active-section">
+                <h2>Gestion des Employés</h2>
+                <div class="form-section">
+                    <form id="form-employes">
+                        <input type="hidden" id="employee-index">
+                        <div class="form-group">
+                            <label for="code-service-employe">Code Service:</label>
+                            <input type="text" id="code-service-employe" name="codeService" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="nom-prenom-employe">Nom & Prénom:</label>
+                            <input type="text" id="nom-prenom-employe" name="nomPrenom" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tel-employe">Téléphone:</label>
+                            <input type="tel" id="tel-employe" name="tel">
+                        </div>
+                        <div class="form-group">
+                            <label for="type-entreprise-employe">Type d'Entreprise:</label>
+                            <input type="text" id="type-entreprise-employe" name="typeEntreprise">
+                        </div>
+                        <div class="form-group">
+                            <label for="responsable-employe">Responsable:</label>
+                            <input type="text" id="responsable-employe" name="responsable">
+                        </div>
+                        <div class="form-group">
+                            <label for="photo-employe">Photo:</label>
+                            <input type="file" id="photo-employe" name="photo" accept="image/*">
+                        </div>
+                        <button type="submit">Enregistrer Employé</button>
+                    </form>
+                </div>
+
+                <div class="data-section">
+                    <h3>Liste des Employés</h3>
+                    <div class="search-container">
+                        <input type="text" id="search-employe-input" placeholder="Rechercher par nom ou code service...">
+                        <button id="search-employe-btn">Rechercher</button>
+                    </div>
+                    <div class="table-container">
+                        <table id="table-employes">
+                            <thead>
+                                <tr>
+                                    <th>Code Service</th>
+                                    <th>Nom & Prénom</th>
+                                    <th>Téléphone</th>
+                                    <th>Type d'Entreprise</th>
+                                    <th>Responsable</th>
+                                    <th>Photo</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="heures-supp" class="hidden-section">
+                <h2>Enregistrer les Heures Supplémentaires</h2>
+                <div class="form-section">
+                    <form id="form-heures-supp">
+                        <div class="form-group">
+                            <label for="code-service-hs">Code Service:</label>
+                            <select id="code-service-hs" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="nom-prenom-hs">Nom & Prénom:</label>
+                            <input type="text" id="nom-prenom-hs" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="date-hs">Date:</label>
+                            <input type="date" id="date-hs" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="heure-arrivee-hs">Heure d'Arrivée:</label>
+                            <input type="time" id="heure-arrivee-hs" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="heure-depart-hs">Heure de Départ:</label>
+                            <input type="time" id="heure-depart-hs" required>
+                        </div>
+                        <button type="submit">Enregistrer les Heures</button>
+                    </form>
+                </div>
+
+                <div class="data-section">
+                    <h3>Liste des Heures Supplémentaires</h3>
+                    <div class="table-container">
+                        <table id="table-heures-supp">
+                            <thead>
+                                <tr>
+                                    <th>Code Service</th>
+                                    <th>Nom & Prénom</th>
+                                    <th>Heure d'Arrivée</th>
+                                    <th>Heure de Départ</th>
+                                    <th>Date</th>
+                                    <th>Total Heures (h)</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="absences" class="hidden-section">
+                <h2>Enregistrer les Absences</h2>
+                <div class="form-section">
+                    <form id="form-absences">
+                        <div class="form-group">
+                            <label for="code-service-abs">Code Service:</label>
+                            <select id="code-service-abs" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="nom-prenom-abs">Nom & Prénom:</label>
+                            <input type="text" id="nom-prenom-abs" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="date-abs">Date:</label>
+                            <input type="date" id="date-abs" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="nombre-jours-abs">Nombre de Jours:</label>
+                            <input type="number" id="nombre-jours-abs" step="0.5" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="gain-absence-abs">Gain (à déduire) (FCFA):</label>
+                            <input type="text" id="gain-absence-abs" readonly>
+                        </div>
+                        <button type="submit">Enregistrer l'Absence</button>
+                    </form>
+                </div>
+
+                <div class="data-section">
+                    <h3>Liste des Absences</h3>
+                    <div class="table-container">
+                        <table id="table-absences">
+                            <thead>
+                                <tr>
+                                    <th>Code Service</th>
+                                    <th>Nom & Prénom</th>
+                                    <th>Nombre de Jours</th>
+                                    <th>Date</th>
+                                    <th>Gain (Déduction) (FCFA)</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="gains" class="hidden-section">
+                <h2>Gains des Heures Supplémentaires</h2>
+                <div class="form-section">
+                    <form id="form-gains-heures-supp">
+                        <div class="form-group">
+                            <label for="code-service-ghs">Code Service:</label>
+                            <select id="code-service-ghs" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="nom-prenom-ghs">Nom & Prénom:</label>
+                            <input type="text" id="nom-prenom-ghs" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="mois-ghs">Mois:</label>
+                            <select id="mois-ghs" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="annee-ghs">Année:</label>
+                            <input type="number" id="annee-ghs" required min="2000">
+                        </div>
+                        <div class="form-group">
+                            <label for="total-heures-supp-ghs">Total Heures Supp. (h):</label>
+                            <input type="text" id="total-heures-supp-ghs" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="gain-heures-supp-ghs">Gain Heures Supp. (FCFA):</label>
+                            <input type="text" id="gain-heures-supp-ghs" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="gain-absence-ghs">Gain Absence (FCFA):</label>
+                            <input type="text" id="gain-absence-ghs" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="heure-supp-net-ghs">Salaire Supp. Net (FCFA):</label>
+                            <input type="text" id="heure-supp-net-ghs" readonly>
+                        </div>
+                        <button type="submit">Enregistrer le gain</button>
+                    </form>
+                </div>
+
+                <div class="data-section">
+                    <h3>Liste des Gains</h3>
+                    <div class="table-container">
+                        <table id="table-gains">
+                            <thead>
+                                <tr>
+                                    <th>Code Service</th>
+                                    <th>Nom & Prénom</th>
+                                    <th>Mois</th>
+                                    <th>Année</th>
+                                    <th>Total Heures Supp</th>
+                                    <th>Gain Heures Supp (FCFA)</th>
+                                    <th>Gain Absence (FCFA)</th>
+                                    <th>Salaire Supp Net (FCFA)</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="rapport-gain" class="hidden-section">
+                <h2>Rapport de gain</h2>
+                <div class="form-section">
+                    <form id="form-rapport-gain-hs">
+                        <div class="form-group">
+                            <label for="rapport-code-service">Code Service:</label>
+                            <select id="rapport-code-service" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="rapport-mois">Mois:</label>
+                            <select id="rapport-mois" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="rapport-annee">Année:</label>
+                            <input type="number" id="rapport-annee" required min="2000">
+                        </div>
+                        <button type="submit">Générer le rapport</button>
+                    </form>
+                </div>
+                <div class="data-section report-display" id="rapport-content">
+                    </div>
+            </section>
+
+            <section id="bilan-diagrammes" class="hidden-section">
+                <h2>Bilan et Diagrammes</h2>
+                <div class="form-section">
+                    <form id="form-bilan">
+                        <div class="form-group">
+                            <label for="bilan-code-service">Code Service:</label>
+                            <select id="bilan-code-service"></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="mois-bilan">Mois:</label>
+                            <select id="mois-bilan"></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="annee-bilan">Année:</label>
+                            <input type="number" id="annee-bilan" required min="2000">
+                        </div>
+                        <button type="submit">Générer le Bilan</button>
+                    </form>
+                </div>
+
+                <div class="data-section bilan-results">
+                    <h3>Résultats du Bilan</h3>
+                    <p>Total des heures supplémentaires: <strong id="total-heures-supp-bilan">0</strong> h</p>
+                    <p>Total des gains nets: <strong id="total-gains-bilan">0 FCFA</strong></p>
+                </div>
+
+                <div class="chart-section">
+                    <div class="chart-container">
+                        <canvas id="hoursChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="gainChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section id="imprimer" class="hidden-section">
+                <h2>Imprimer les Gains</h2>
+                <div class="form-section">
+                    <div class="form-group">
+                        <label for="print-mois">Mois:</label>
+                        <select id="print-mois"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="print-annee">Année:</label>
+                        <input type="number" id="print-annee" required min="2000">
+                    </div>
+                    <div class="button-group">
+                        <button id="print-gains-list-btn">Imprimer la liste filtrée</button>
+                    </div>
+                </div>
+                <div class="form-section">
+                    <div class="search-container">
+                        <input type="text" id="search-print-input" placeholder="Rechercher par nom ou code service...">
+                        <button id="search-print-btn">Rechercher</button>
+                    </div>
+                    <div class="button-group">
+                        <button id="print-gains-search-btn">Imprimer les résultats de la recherche</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
